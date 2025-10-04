@@ -1,6 +1,6 @@
 #!/bin/bash
 runno="$(cat runno)"
-#jeśli backup nieistnieje to daje mu nr 1 a jeśli istnieje to daje wyższe numery
+#jeśli backup nie istnieje to daje mu nr 1 a jeśli istnieje to daje wyższe numery
 if [[ $runno -eq "" ]]
 then
 runno=1
@@ -16,7 +16,6 @@ mkdir -p ../$dir-backup-$runno
 
 cp CONTCAR EIGENVAL IBZKPT INCAR KPOINTS POSCAR run-vasp5.4.4 ../$dir-backup-$runno 
 mv  XDATCAR OSZICAR OUTCAR slurm*.out ../$dir-backup-$runno 
-#usunąłem z cp: CHG CHGCAR PROCAR DOSCAR POTCAR XDATCAR(nie - trajektoria opt) vasprun.xml 
 #echo $(($runno+1)) > runno #stara wersja
 
 echo 'Parameters of the cell:'
